@@ -1,0 +1,151 @@
+\newcommand{\vol}{II}
+\newcommand{\running}{Rank tests}
+\newcommand{\fulltitle}{Rank Tests with Boolean Matrices for Modular and Asymptotic Tensor Restriction}
+\input{series}
+\opening{Rank tests with Boolean matrices for\\modular and asymptotic tensor restriction}
+\sub{Abstract}We translate the comparison of two rational tensor orders into a sparsity question. For an explicit family of integer rows we test whether matrices with entries in \(\{0,1\}\) can give pooled column ranks at most \(w/4\) and at least \(3w/4\), respectively, in dimension \(w\). All ranks are over \(\Q\). Using a prior permutation criterion, we show that ordinary restriction excludes all such tests asymptotically. Modular comparison excludes tests of arbitrary dimension with a bounded exponential rate of ones per output coordinate. The proof uses a lattice construction and a counting argument. We also quantify the cost of replacing dense columns and prove a simultaneous rank estimate for shared coefficients. The unrestricted implication in Eto's Question 4.7 remains open.
+\hd{1. Two ways of producing a tensor}
+Let \(P\) be a finite set of at least three sites, with nonempty finite alphabets \(I_p,J_p\). Let \(t\) be a rational array on \(\prod_p I_p\) and \(u\) one on \(\prod_p J_p\). At power \(q\), group the \(q\) letters of each site together. Write \(X=t^{\otimes q}\), \(Y=u^{\otimes q}\). A product image of \(Y\) is \((\bigotimes_p A_p)Y\), with each matrix acting on the whole word at its site.
+
+\sub{Ordinary order}Write \(t\preceq u\) if for every \(\eps>0\) and all sufficiently large \(q\), \(X\) is a sum of at most \(2^{\eps q}\) rational product images of \(Y\). The exponential base is immaterial because \(\eps\) is arbitrary.
+
+\sub{Modular order}Write \(t\preceq_M u\) if, for every \(\eps>0\) and integer \(c\ge1\), some integer \(H\ge0\) works for all sufficiently large \(q\). There must be a sum \(Z\) of at most \(2^{\eps q}\) product images and an integral array \(E\) with
+\[
+ \|X-Z-2^{cq}E\|_\infty\le 2^{-cq}.
+\]
+Every local matrix entry in \(Z\) has magnitude at most \(2^{Hq}\) and becomes integral on multiplication by \(2^{Hq}\). The constants precede the power in this definition.
+
+Eto [1] asks if these orders agree. The direction from ordinary to modular comparison is known. Paper I [2] treats special cases. Here we recast the missing direction for all pairs of the given format. Paper III explains a limitation of attempts to reuse given local maps.
+\pg{2. From tensor powers to a rank test}
+We use integral representatives \(t,u\). The prior reduction [3] includes passage to integral representatives for the universal question. Put \(m=\prod_p |I_p|\). Fix an integer \(r\ge1\). At each \(q\ge1\) consider every integer \(d\) in the band
+\[
+                m^q\le d\le 2^{(m+2)q},\qquad G=(\mathrm{Sym}(d))^P .
+\]
+Here \(\mathrm{Sym}(d)\) permutes the \(d\) positions. For an array \(X\) on words and a list \(z\) of \(d\) joint words, form the integer row on \(G\)
+\[
+ f_{X,z}(\sigma)=\prod_{i=1}^d X\big((z_{\sigma_p(i),p})_{p\in P}\big).
+\]
+Here \(z_{i,p}\) is the entire word at site \(p\) in list entry \(i\). The demand family \(T\) consists of all \(f_{X,z}\). For the supply family \(S\), take all \(f_{Y,z}\) multiplied by the indicator of
+\[
+                 c\circ\sigma_p^{-1}=b_p \quad\text{for every }p.
+\]
+Use every coloring \(c\) of the \(d\) positions into a finite set for which removing at most \(\lfloor d/r\rfloor\) positions leaves at most \(2^{\lfloor q/r\rfloor}\) colors, and all lists \(b_p\) of colors in that set. The same \(c\) serves every site.
+
+\sub{Input theorem [3]}A separator is an integral vector \(g\) on \(G\) orthogonal to every row of \(S\) but not to every row of \(T\). For integral inputs the previously formalized permutation criterion says
+\begin{itemize}
+\item \(t\preceq u\) iff for each \(r\), eventually no degree in the band admits a separator.
+\item \(t\preceq_M u\) iff for each \(r\) and integer \(a\ge0\), eventually no degree in the band admits a separator with \(\|g\|_\infty\le 2^{aqd}\).
+\end{itemize}
+This is the substantive prior tensor result used below. The thresholds in \(q\) may depend on the fixed parameters and the input pair. We do not assume an upper bound on the height of a separator in the first assertion.
+
+\sub{Definition}Choose \(w\ge1\) and one \(w\times w\) Boolean matrix \(M_\sigma\) per \(\sigma\in G\). For a family \(F\) let
+\[
+ U_M(F)=\spanq\left\{\sum_\sigma f(\sigma)M_\sigma e_j:
+                          f\in F,\ 1\le j\le w\right\}.
+\]
+We call \(M\) a \emph{split} when \(\dim U_M(S)\le w/4\) and \(\dim U_M(T)\ge3w/4\). Columns from different rows are pooled in one space. Counting each row's rank separately would change the test.
+\pg{3. The equivalence and the grid construction}
+\sub{Theorem 1}For every fixed integral pair as above, the following tests characterize the two orders. In each row of the table the stated exclusion must hold for all sufficiently large \(q\), simultaneously at every degree in the band. Write \(\#M\) for the total number of ones in all the matrices, counting positions with multiplicity across \(\sigma\).
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Order & Fixed parameters & Splits that must be absent\\
+\midrule
+Ordinary & \(r\ge1\) & All splits\\
+Modular & \(r\ge1,\ b\ge0\) & Splits with \(w\le2^{bqd}\)\\
+Modular & \(r\ge1,\ b\ge0\) & Splits with \(\#M\le w2^{bqd}\), any \(w\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+All parameters in the table range over integers. In particular, for the universal rational question it remains to prove that the last exclusion implies the first, or find a fixed pair for which it fails.
+
+\sub{Lemma 2}A separator of height at most \(B\), for an integer \(B\ge1\), gives a split of dimension \(64B^4\).
+
+\emph{Proof.} Index both axes of every matrix by the points of the square grid \(\{0,\ldots,n-1\}^2\), \(n=8B^2\), so \(w=n^2\). For \(0\le i<B\), use the lines \(y+ix=c\). Each slope has at most \(Bn\) distinct values of \(c\). Let \(L\) be the span of all line indicators and the constant vector. Then
+\[
+          \dim L\le 1+B^2 n=1+8B^4\le w/4.
+\]
+For column \(a\) and integer \(z=g_\sigma\), take the first \(|z|\) slopes through \(a\). Off \(a\) these lines are disjoint. Let \(v\) indicate their union with \(a\) deleted. The sum of their indicators is \(v+|z|e_a\). Use column \(v\) if \(z<0\), and \(\one-v\) otherwise. Either way the column equals \(z e_a\) modulo \(L\), including when \(z=0\).
+
+Thus every supply column lands in \(L\). One demand row with nonzero pairing gives, modulo \(L\), a nonzero scalar times every coordinate vector. The resulting demand space surjects onto the quotient and has dimension at least \(3w/4\).\proofend
+
+\sub{First consequences}If no separator exists then \(T\subseteq\spanq S\), by rational linear algebra and clearing denominators. No split is possible. This proves the ordinary characterization. Also \(B=2^{aqd}\) gives \(w\le2^{(4a+6)qd}\), so absence of all bounded-dimension splits implies modular comparison. The next section proves the reverse direction in stronger form.
+
+\sub{Small example}Take \(g=(-1,0,1)\), supply rows \((1,0,1),(0,1,0)\) and demand row \((0,0,1)\). At \(B=1\) the negative and positive masks add to the all-ones matrix, which is also the zero-coefficient mask. Thus the pooled supply has rank one. The demand matrix has rank 64, as checked by exact elimination in \code{test\_grid.py}.
+\pg{4. Counting without a dimension bound}
+\sub{Lemma 3}Let \(S',T'\) be families of integral vectors on a finite set, with ranks \(s,t'\) over \(\Q\). Suppose every vector in \(S'\) has absolute sum at most \(H'\), and every integral functional of height at most \(K\) vanishing on \(S'\) vanishes on \(T'\). Then
+\[
+                 (K+1)^{t'}\le (2KH'+1)^s.
+\]
+\emph{Proof.} Choose \(t'\) pivot coordinates on which a row basis of \(T'\) restricts to an invertible matrix. Use all functionals supported on those coordinates with coefficients in \(\{0,\ldots,K\}\). Two cannot agree on a basis drawn from \(S'\), since their difference would then vanish on \(T'\), contradicting invertibility. Each basis evaluation lies in \([-KH',KH']\cap\Z\).\proofend
+
+\sub{Proposition 4}Suppose \(t\preceq_M u\). Fix \(r\ge1,\ b\ge0,\ D\ge1\) and put \(R=2^{bqd}\). Eventually, uniformly over the band, let \(M\) be any integral split with \(w\) rows and any common finite column set. Suppose integral matrices \(N_\sigma\) have column absolute sums at most \(R\), and all columns of \(M_\sigma-N_\sigma\) together span a space of dimension at most \(e\). Then
+\[
+                   (2D-1)w\le4(2D+1)e.                    \tag{1}
+\]
+
+\emph{Proof.} Write \(v=|G|\) and let \(H\ge1\) bound all absolute supply entries. We can take \(H=\max(1,\|u\|_\infty)^{qd}\). Also \(v=(d!)^{|P|}\le d^{d|P|}\), so both bounds are \(2^{O(qd)}\) since \(\log_2 d\le (m+2)q\).
+
+Apply Lemma 3 to the pooled columns for \(N\). Each supply vector has absolute sum at most \(H'=vRH\). Put \(K=(2H'+1)^D\). A functional \(h\) of height at most \(K\) on the output pulls back at column \(j\) to \(\sigma\mapsto h^t N_\sigma e_j\), of height at most \(KR\). This is at most \(2^{aqd}\) for a fixed integer \(a\), independently of \(w\). The modular input theorem therefore supplies the hypothesis of Lemma 3 for every column simultaneously.
+
+Since \(2KH'+1\le K(2H'+1)\), we obtain \(D\dim U_N(T)\le(D+1)\dim U_N(S)\). The common error space changes either dimension by at most \(e\), whence
+\[
+            D(3w/4-e)\le(D+1)(w/4+e).
+\]
+Rearrangement gives (1).\proofend
+
+\sub{Completion of Theorem 1}Zero every column heavier than \(R\) in each matrix. With \(D=5\), (1) forces at least \(9w/44\) such columns. Taking the threshold with exponent \(b+3\) excludes total mass \(\le w2^{bqd}\). Finally, \(\#M\le vw^2\) for Boolean matrices. If \(w\le2^{bqd}\) this meets the sparse budget with a larger fixed exponent. Lemma 2 now completes the cycle of implications.\proofend
+\pg{5. Independent directions with shared coefficients}
+The previous bound concerns the dimension of a test. The following separate estimate concerns what one list of supplied arrays can produce. The key restriction is that coefficients at a given scale must work for every row.
+
+\sub{Proposition 5}Let \(A_w,t,v,z\) be integral arrays with \(h\) rows and a common finite column index set. Assume
+\[
+ t=v+2^m z+\sum_w b_w A_w,\qquad \max_x\sum_w |A_w(x)|\le H
+\]
+for integers \(m,H\ge0\), \(b_w\in\Z\), with \(x\) ranging over entries. Each of \(v,z\) lies within strictly less than \(2^{-a}\) in maximum norm of a real combination of the \(A_w\) with coefficients in \([-1,1]\), for an integer \(a\ge0\). Suppose rational forms \(f_i\) kill all rows of all \(A_w\) and satisfy \(f_i(t_k)=\delta_{ik}\), where subscripts denote rows.
+
+Choose integers \(B>1,\ s\ge0\) with \(B^{s+1}\le2^a\). There are digits \(b_{j,\pm,w}\in\{0,\ldots,B-1\}\), \(0\le j<s\), giving paired rows
+\[
+ D_{ij}=\left(\sum_w b_{j,+,w}(A_w)_i,\ \sum_w b_{j,-,w}(A_w)_i\right).
+\]
+For any \(\ell\) independent integral background rows \(Y\) of height at most \(H\) killed by all \(F_i(x,y)=f_i(x)+2^mf_i(y)\), set \(N=(s+1)h+\ell\). If integers \(c,K\ge0\) satisfy \(2NH+1\le2^K\), \(2^{Kc}\le B\), then
+\[
+            \rank(D,Y)-\ell \ \ge\ sh-\frac{N}{c+1}.       \tag{2}
+\]
+
+\emph{Proof.} For an approximating coefficient list \(\alpha\) for \(v\) form \(R_j=B^j v-\sum_w\lfloor B^j\alpha_w\rfloor A_w\) at \(0\le j\le s\), and define \(Z_j\) likewise for \(z\). Their integral entries have magnitude at most \(H\), since the fractional parts contribute at most \(H\) and the scaled error is less than one. Put \(P_{ij}=((R_j)_i,(Z_j)_i)\). Then \(F_i(P_{kj})=\delta_{ik} B^j\), and \(BP_{ij}-P_{i,j+1}\) gives precisely the claimed digits by taking differences of successive floors.
+
+All \(B^N\) digit sums of \((P,Y)\) are distinct by applying each \(F_i\), using uniqueness in base \(B\), then independence of \(Y\). If the rank is \(p\), projection to \(p\) pivot coordinates gives
+\[
+ B^N\le(2(B-1)NH+1)^p\le (B\,2^K)^p.
+\]
+Thus \(cN\le(c+1)p\). The first \(h\) rows at scale zero and the differences recover every \(P_{ij}\), so \(p\le h+\rank(D,Y)\), proving (2).\proofend
+\pg{6. What the tests leave open}
+\sub{The quantifiers matter}For a fixed pair, one way to prove the missing implication would be to show that whenever unrestricted splits persist at arbitrarily large powers, splits of bounded exponential mass per output coordinate also persist. One may change the degree, the matrices and even the fixed parameter \(r\). The new \(r,b\) must remain fixed as the powers grow. A sequence of difficult examples with a different input pair at each power does not disprove the implication.
+
+\sub{How far the shared digits reach}In (2) the digit lists precede the choice of background. For example, suppose the dimensions and \(H\) grow at most exponentially in \(q\), with exponents independent of the available accuracy, and \(\ell\le C h\). For fixed \(s,c,C\), take \(K=K_0 q\) with \(K_0\) sufficiently large, then \(B=2^{K\max(c,1)}\) and \(a=K\max(c,1)(s+1)\). This needs only linear growth of the accuracy exponent. For \(s\ge1\) the relative loss in (2) is at most \((s+1+C)/(s(c+1))\).
+
+Even very high rank does not place these rows in a prescribed target space. Every \(D_{ij}\) belongs to two copies of the supplied row span. Paper III gives a concrete reason to distinguish the number of available directions from their position relative to the target.
+
+\sub{Formal scope}The accompanying archive contains the earlier permutation reduction and the following entry points in namespace \code{Eto.Probes}. The finite digit statement is formal. The discussion of parameter choices above is an application on paper.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Claim & Lean declaration\\
+\midrule
+Grid construction and counting & \code{boolean\_grid}, \code{count\_rank}\\
+Bounded and unrestricted dimensions & \code{q47\_iff\_grids}\\
+Replacement inequality and sparsity & \code{rigid}, \code{modular\_iff\_noSparse}\\
+Universal equivalence of statements & \code{q47\_iff\_sparse}\\
+Shared digits & \code{growth\_from\_supply}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\disclose
+\hd{References and proof sources}
+{\small
+\refs{1}{T. Eto, \href{https://hexagonmath.org/pdf/2612.04265v1\#page=18}{\emph{The Integers We Thought We Knew}}, v1, \S4, Question 4.7, p. 18.}
+\refs{2}{\href{https://github.com/skippyssk/ResearchPapers/tree/main/restrictions}{\emph{Rational Tensor Restrictions}}, this series, Papers I and III.}
+\refs{3}{Project formalization in namespace \code{Eto.PermTest}. See \code{WindowFront.lean} and \code{BandTheorem.lean} for \code{exact\_iff\_fullBand}, \code{dyadic\_iff\_boundedBand} and \code{q47\_iff\_upgrade}. For the orders see \code{Coordinates.lean} and \code{PairExact.lean}. See also the \href{https://github.com/skippyssk/RationalTensorRestrictions/tree/v0.1.0}{earlier release}.}
+}
+\end{document}

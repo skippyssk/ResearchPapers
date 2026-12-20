@@ -1,0 +1,115 @@
+\newcommand{\vol}{III}
+\newcommand{\running}{Retaining local maps}
+\newcommand{\fulltitle}{Exponential Obstructions to Repairing Approximate Tensor Restrictions}
+\input{series}
+\opening{Exponential obstructions to repairing\\approximate tensor restrictions}
+\sub{Abstract}For a fixed binary diagonal tensor we construct polynomially many binary product maps with dyadic weights that approximate its powers to any prescribed exponential accuracy. Yet no sum retaining two of the given local maps in each term can produce a nonzero weighted diagonal. Even with corrections, the common spaces containing the correction columns must have exponentially large total dimension. For a chosen family of symbol tables we bound the optimum within a factor of two, of order \(2^q/q\) at power \(q\). Keeping only the anchor admits an exact answer in one term. These statements concern the cost of converting a supplied representation. Both tensor orders agree on this example.
+
+\hd{1. A restriction on the repair procedure}
+Fix \(k=m+1\ge3\) sites, the last called the anchor. For a label set \(\Omega\) of size \(N=2^q\) put
+\[
+          \Delta_\Omega=\sum_{i\in\Omega}e_i^{\otimes k}.
+\]
+Up to relabeling this is the \(q\)-th power of the same two-label diagonal at every \(q\). A list of tuples of binary \(N\times N\) matrices gives images of this tensor. The list with its rational weights will be called a catalogue. Site \(p\) has access to all matrices used there by the catalogue.
+
+\sub{Repair model}Choose a rational subspace \(U_p\subseteq\Q^\Omega\) at each site. In each new summand select at least two distinct sites. At each selected site use an old matrix from that site plus a matrix whose columns lie in \(U_p\). All other sites may use arbitrary rational matrices. The two sites and the old matrices may change between summands. The spaces \(U_p\) remain common to the whole sum. Allow arbitrarily many summands and arbitrary rational weights. The repair cost is \(\sum_p\dim U_p\). A cost of zero means retaining two maps exactly in every summand.
+
+\sub{Theorem 1}Fix a positive integer \(L\) and let \(n=(L+1)q\). For all large \(q\) a catalogue of at most \((3n)^m\) tuples gives maximum entry error less than \(2^{-Lq}\). With two maps retained exactly, no nonzero weighted diagonal is attainable. For a particular choice of the catalogue the minimum cost of recovering \(\Delta_\Omega\) satisfies
+\[
+             \frac{N}{2v}\le \mathrm{cost}\le\frac{N}{v},
+       \qquad v=2^{\lceil\log_2(6mn)\rceil}.
+\]
+With just the anchor retained, the identities at all sites give an exact answer in one term.
+\pg{2. Making an accurate catalogue}
+Write \(\Omega=D\times V^m\), where \(|V|=v\) is a power of two at least \(3n+1\) and \(v^m\mid N\). The value in Theorem 1 works for large \(q\) since \(v<12mn\). Every site carries a copy of the entire label. At site \(p\le m\) we change only register \(p\). Nothing changes at the anchor.
+
+\sub{One register}For each \(i\in V\) choose \(3n+1\) distinct symbols
+\[
+     a_0(i)=i,\ a_1(i),\ldots,a_n(i),\
+     b_0(i),c_0(i),\ldots,b_{n-1}(i),c_{n-1}(i).
+\]
+Temporarily suppress \(i\) and use each symbol also for its coordinate vector. For \(0\le j<n\) put
+\[
+ R_j=a_j+b_j,\qquad S_j=c_j+b_j,\qquad T_j=a_j+c_j+a_{j+1}.
+\]
+Each of the \(3n\) choices defines a binary matrix by assigning this column for every input letter. In particular the choice of \(j\) and the type of column are shared across inputs.
+
+\sub{The cancellation}The combination \(R_j-S_j+T_j=2a_j+a_{j+1}\) yields the telescoping identity
+\[
+ \sum_{j=0}^{n-1}\frac{(-1/2)^j}{2}(R_j-S_j+T_j)
+             =e_i-\eta e_{a_n(i)},\qquad \eta=(-1/2)^n.       \tag{1}
+\]
+For instance, two steps leave only \(e_i-\tfrac14 e_{a_2(i)}\). The extra letters \(b_j,c_j\) cancel here but will prevent a repair in the next section.
+
+\sub{Example with three sites}For \(m=2\), an input label \((d,i,j)\) contributes at the first two sites the vectors
+\[
+ (e_{d,i,j}-\eta e_{d,a_n(i),j})\otimes
+ (e_{d,i,j}-\eta e_{d,i,a_n(j)}).
+\]
+The last site carries \(e_{d,i,j}\). There is one desired entry, two errors of size \(|\eta|\) and one of size \(\eta^2\). Different input labels cannot add their errors at a common entry.
+
+\sub{All registers}Take all \((3n)^m\) combinations of these choices across the moving sites, multiplying their weights. Use the identity on the bulk label in \(D\), on untouched registers and at the anchor. The weights have magnitude at most one and common denominator \(2^{mn}\).
+
+In any output entry the anchor fixes the input label. If any untouched coordinate disagrees with that label, the contribution is zero. Otherwise the entry is a product of \(m\) coordinates from (1). On the diagonal it equals one. Off the diagonal a nonzero entry contains at least one factor \(-\eta\) and has magnitude at most \(2^{-n}<2^{-Lq}\).
+
+One can absorb the weight in a local matrix for purposes of the modular order of Paper II. This gives linear height in \(q\) for fixed \(L,k\), polynomially many terms and no multiple-of-modulus error. We retain the separate weights when specifying the binary matrices of our repair model.
+\pg{3. Why two retained maps obstruct exact repair}
+\sub{An annihilator}For each input \(i\) define a covector \(g_i\) by
+\[
+ g_i(a_j)=(-2)^j,\qquad
+ g_i(b_j)=-(-2)^j,\qquad g_i(c_j)=(-2)^j,
+\]
+with zero elsewhere. It takes value one at \(i\) and kills every column in (1) based at \(i\). For the third column the cancellation is \(2(-2)^j+(-2)^{j+1}=0\).
+
+Fix a word \(w\in V^m\). At site \(p\le m\) apply \(g_{w_p}\) to register \(p\), and read the coordinate \(w_j\) in every register \(j\ne p\). At the anchor read all coordinates of \(w\). Preserve \(D\) at every site. Denote these local maps by \(P_p\). Their product sends the diagonal to the diagonal on \(D\). For a weighted diagonal it selects exactly the coefficients with register word \(w\).
+
+Now consider any pure term obtained by expanding a product image of the diagonal over its input labels. At least one retained site \(p\) is a moving site. The other retained site leaves register \(p\) unchanged. Its old column can survive its projection only if the input there equals \(w_p\). In that case the projection at \(p\) kills the old column by the annihilator identity. This argument uses the common input register word. It permits different choices of the two sites in every term.
+
+Thus with no corrections every projected term vanishes. Varying \(w\) proves the nonzero weighted-diagonal exclusion in Theorem 1. With corrections, every projected pure term has at least one factor in \(P_p U_p\) at some site \(p\).
+
+\sub{Diagonal dimension lemma}Suppose the diagonal on \(d\) labels is a sum of pure tensors each having a factor in a fixed space \(W_p\) at some site \(p\). Then \(d\le\sum_p\dim W_p\).
+
+\emph{Proof.} Order the labels. In the annihilator of each \(W_p\) choose an echelon basis using first nonzero positions as pivots, except at one site where we use last nonzero positions. Each site misses \(\dim W_p\) pivots. If the sum is below \(d\), some pivot occurs at every site. Contracting against the corresponding basis covectors kills every summand, but their supports intersect exactly at that pivot. The diagonal gives a nonzero scalar.\proofend
+
+Applying the lemma with \(W_p=P_p U_p\) gives \(\sum_p\dim U_p\ge |D|=N/v^m\). In particular, if \(J\) terms each edit two retained maps by matrices of rank at most \(h\), taking the sums of their column spaces gives \(2Jh\ge N/v^m\). Both \(J\) and \(h\) cannot be subexponential in \(q\) for the chosen \(v\).
+\pg{4. A family with matching order of growth}
+This section strengthens the preceding dimension estimate for a particular choice of symbols. The refinement and the explicit repair are written proofs. The finite checks described in Section 5 supplement them.
+
+\sub{A common covector}Take \(v\) from Theorem 1. Choose \(S\subset V\) of size \(h=v-3n\). For all \(i\in S\) take the same ordered list of the \(3n\) remaining symbols from \(V\setminus S\), with \(a_n(i)=z\) fixed. Only \(a_0(i)=i\) varies. For inputs outside \(S\) choose valid lists ending at \(z\) whenever \(i\ne z\), and ending elsewhere for \(i=z\). There are enough distinct symbols. A single covector \(g\), equal to one on \(S\) and with the prescribed values of Section 3 on the common list, kills every old moving column based at any \(i\in S\).
+
+\sub{Lower bound}Give \(S\) a cyclic group structure. Keep at the anchor only words in \(S^m\) whose letters sum to zero. At moving site \(p\), contract register \(p\) with \(g\), restrict the other registers to \(S\), and label the output by the unique zero-sum completion of those other registers. Preserve \(D\) throughout. The projections give the diagonal on \(|D|h^{m-1}\) labels, since the anchor forces a zero-sum word and all moving contractions give one on that word.
+
+If the input letter at the retained moving register belongs to \(S\), its old column is killed. Otherwise the partner, which restricts that register to \(S\), kills its old column. The dimension lemma therefore gives
+\[
+ \sum_p\dim U_p\ge |D|h^{m-1}
+ =\frac{N}{v}\left(1-\frac{3n}{v}\right)^{m-1}
+ \ge\frac{N}{2v}.
+\]
+The last inequality follows from Bernoulli's inequality and \(v\ge6mn\).
+
+\sub{Upper bound}Retain the anchor and one moving site \(p\). Let \(F\) replace the letter at register \(p\) by \(z\), preserving all other coordinates. Use \(U_p=\operatorname{im}F\), of dimension \(N/v\), and zero spaces elsewhere. At \(p\) apply the \(3n\) terms of (1). At a free site suppress inputs with letter \(z\) in register \(p\), using a diagonal projection. Use identities elsewhere. For \(i\ne z\) we obtain \(e_i-\eta e_z\) in that register.
+
+For any old map \(M\) at \(p\), two further terms with \(M+F\) and \(M\), with opposite signs, supply \(F\). In both terms use at the free site a diagonal multiplier equal to \(\eta\) for \(i\ne z\) and one for \(i=z\). This restores the missing column and cancels the error on all other inputs. The \(3n+2\) terms give the desired upper bound, completing Theorem 1.\proofend
+
+\sub{Scale of the bound}For \(k=3\), \(L=1\) and \(q=32\), we have \(n=64\), \(v=1024\) and \(|D|=4096\). The general bound in Section 3 gives 4096. The common list raises the guaranteed minimum to at least \(2^{21}\), and the explicit repair costs \(2^{22}\).
+\pg{5. What the example separates}
+\sub{Which cost is exponential?}For fixed \(k,L\) the minimum common correction dimension in Section 4 is \(\Theta(2^q/q)\). This is exponential in the tensor power \(q\). It is smaller than the ambient dimension \(2^q\) by a factor of order \(q\). The explicit repair uses only linearly many terms. Without any retention constraint, one identity term suffices.
+
+\sub{Filtering a finished array}For comparison, let \(Y=\Delta_\Omega+\delta J\), where \(J\) has every entry one and \(\delta=2^{-(L+1)q}\). This uses just two images of the diagonal since each local map may send one chosen basis vector to the all-ones vector and all others to zero. A sum of local diagonal rescalings of \(Y\) giving \(\Delta_\Omega\) must multiply entries by
+\[
+                \Delta_\Omega/Y=(1+\delta)^{-1}\Delta_\Omega
+\]
+entrywise. Each product rescaling gives a rank-one multiplier or zero. Flattening the required multiplier at the first site gives rank \(N\), and the \(N\) individual diagonal positions suffice. Simply discarding the perturbation in the original two-term expression is free. This is a different restriction on the procedure from the one in Theorem 1.
+
+\sub{Relation to prior questions}Partial degeneration [1] studies transformations along a curve with a local map held fixed. Here the starting data are a list of discrete maps, the retained pair can change between terms, and the measured resource is the total dimension of common correction spaces. The pivot proof in Section 3 is the diagonal slice-rank argument in subspace form [2]. Our example is a self-comparison, so it cannot be a counterexample to Eto's Question 4.7 [3]. An argument allowed to redesign all the maps remains possible.
+
+\sub{Formal scope}In namespace \code{Eto.Shield}, see \code{full\_approx}, \code{mixed\_impossible}, \code{identity\_repair} and \code{robust}. Lean verifies the finite construction and the \(|D|\) lower bound. The application to powers, Section 4 and the filtering comparison are written arguments. The scripts \code{ShieldCheck.py} and \code{RobustCheck.py} check finite examples.
+
+\disclose
+\hd{References}
+{\small
+\refs{1}{M. Christandl, F. Gesmundo, V. Lysikov and V. Steffan, \href{https://doi.org/10.1137/23M1554898}{\emph{Partial Degeneration of Tensors}}, SIAM J. Appl. Algebra Geom.}
+\refs{2}{J. Blasiak, T. Church, H. Cohn, J. A. Grochow, E. Naslund, W. F. Sawin and C. Umans, \href{https://discreteanalysisjournal.com/article/1245}{\emph{On cap sets and the group-theoretic approach to matrix multiplication}}, Discrete Analysis, 2017.}
+\refs{3}{T. Eto, \href{https://hexagonmath.org/pdf/2612.04265v1\#page=18}{\emph{The Integers We Thought We Knew}}, v1, Question 4.7. See also \href{https://github.com/skippyssk/ResearchPapers/tree/main/restrictions}{Paper II of this series}.}
+}
+\end{document}

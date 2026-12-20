@@ -1,0 +1,41 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in,top=1.03in,bottom=1.03in,headheight=23pt,headsep=18pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,fancyhdr,booktabs}
+\usepackage[unicode,colorlinks=true]{hyperref}
+\definecolor{sea}{HTML}{006761}
+\definecolor{ink}{HTML}{152F44}
+\definecolor{muted}{HTML}{496174}
+\hypersetup{urlcolor=sea,linkcolor=sea,citecolor=sea,pdfauthor={David Gehring (project lead)},pdftitle={\fulltitle}}
+\setlength{\parskip}{5pt plus 0.6pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\leftmargini}{1.5em}
+\linespread{1.11}\selectfont
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{sea}\sffamily\small\bfseries RATIONAL TENSOR RESTRICTIONS \enspace / \enspace \vol}
+\fancyhead[R]{\color{muted}\sffamily\small \running}
+\fancyfoot[L]{\color{muted}\sffamily\small Working paper \enspace / \enspace 20 December 2026 \enspace / \enspace v1}
+\fancyfoot[R]{\color{sea}\sffamily\bfseries \thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .6pt\hfill}}
+\newcommand{\opening}[1]{\pdfbookmark[1]{\fulltitle}{start}{\color{ink}\sffamily\bfseries\fontsize{22}{25}\selectfont #1\par}\vspace{2pt}{\sffamily\small David Gehring \enspace / \enspace Project lead \hfill AI-assisted research \enspace / \enspace Unrefereed\par}\vspace{6pt}}
+\newcommand{\hd}[1]{\par\bigskip\phantomsection\addcontentsline{toc}{section}{#1}{\color{sea}\sffamily\bfseries\large #1\par}\nobreak}
+\newcommand{\sub}[1]{\par\smallskip{\color{ink}\bfseries #1.}\enspace}
+\newcommand{\pg}[1]{\clearpage\hd{#1}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spanq}{\operatorname{span}_{\Q}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\nn}{\mathcal N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\code}[1]{{\small\texttt{#1}}}
+\newcommand{\proofend}{\hfill\(\square\)}
+\newcommand{\refs}[2]{\par\raggedright\hangindent=2em\noindent\makebox[2em][l]{\color{sea}\textbf{[#1]}}#2\par}
+\newcommand{\disclose}{\sub{Contributions and status}David Gehring directed the project. OpenAI Codex, including the Astra session and delegated agents, developed proofs, software and exposition. Codex prepared this manuscript from the project records. Independent mathematical review and priority assessment remain open.}
+\begin{document}

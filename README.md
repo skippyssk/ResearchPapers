@@ -3,7 +3,7 @@
 **David Gehring · Project lead**  
 Working papers and research notes · 20 December 2026
 
-These seven papers are open for scrutiny. They have not completed independent peer review. Each PDF retains its own byline or anonymous format. Project leadership describes the direction of the research and coordination of this collection. It does not assign authorship of every paper.
+These nine papers are open for scrutiny. They have not completed independent peer review. Each PDF retains its own byline or anonymous format. Project leadership describes the direction of the research and coordination of this collection. It does not assign authorship of every paper.
 
 OpenAI Codex, including the Astra research sessions, contributed substantially to the research. Across the projects this included mathematical arguments, Lean formalization, experiments, analysis, literature searches and writing. Individual papers and archives describe their methods and upstream contributions. Formal checks concern the encoded statements. Priority and mathematical interpretation remain open to review.
 
@@ -17,7 +17,7 @@ OpenAI Codex, including the Astra research sessions, contributed substantially t
 
 4. [Modular and blocked comparison of rational tensors](blocked/Modular-and-blocked-comparison.pdf)
 
-5. [Two cases of Eto’s Question 4.7](restrictions/Two-cases-of-Question-4.7.pdf)
+5. [Rational Tensor Restrictions](restrictions/README.md) · Three papers on Eto’s Question 4.7
 
 6. [Three observers on spherical space forms](observers/Three-observers-v0.3.pdf)
 
@@ -49,11 +49,13 @@ The paper studies the converse in Appendix B.2 of Eto’s work, using a common c
 
 [Paper (PDF)](blocked/Modular-and-blocked-comparison.pdf)
 
-## Two cases of Eto’s Question 4.7
+## Rational Tensor Restrictions
 
-For three sites the two comparison orders agree if either tensor has all three singleton flattening ranks at most two. A second result treats positive diagonal targets and rational supplies with tight support. **The general question remains open in this work.** The [earlier release](https://github.com/skippyssk/RationalTensorRestrictions/releases/tag/v0.1.0) predates both results. The Lean extracts include statements and records from prior checks. They omit dependencies and cannot be built on their own.
+[Three-paper series on Eto’s Question 4.7](restrictions/README.md) · The general question remains open.
 
-[Paper (PDF)](restrictions/Two-cases-of-Question-4.7.pdf) · [Reading-extracts.zip](restrictions/Reading-extracts.zip)
+- **I.** [Two cases of Eto’s Question 4.7](restrictions/Two-cases-of-Question-4.7.pdf) gives two three-site results. [Reading extracts](restrictions/Reading-extracts.zip) omit earlier dependencies.
+- **II.** [Rank tests with Boolean matrices for modular and asymptotic tensor restriction](restrictions/II/Rank-tests.pdf) reduces the question to a sparsity condition on tests of rational rank. [Proof and verification](restrictions/II/Verification.md)
+- **III.** [Exponential obstructions to repairing approximate tensor restrictions](restrictions/III/Repair-obstructions.pdf) shows that retaining two prescribed local maps per term can require exponentially large correction spaces even when an unrestricted solution takes one term. [Proof and verification](restrictions/III/Verification.md)
 
 ## Three observers on spherical space forms
 
