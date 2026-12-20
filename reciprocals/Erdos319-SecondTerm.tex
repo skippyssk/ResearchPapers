@@ -1,0 +1,488 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[a4paper,textwidth=158mm,textheight=238mm,centering,headsep=7mm]{geometry}
+\usepackage{amsmath,amssymb,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{19,70,112}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={A second term for the deficit in Erdős problem 319},
+  pdfsubject={Primitive signed reciprocal relations},pdfauthor={}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\err}{\mathcal E}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\HH}{\textup{HHKK}}
+\newcommand{\pp}{P^{+}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+
+\begin{document}
+\title[A second term for Erd\H{o}s problem 319]{A second term for the deficit in Erd\H{o}s problem 319}
+\date{}
+\subjclass[2020]{Primary 11B75, 11D68}
+\keywords{Unit fractions, signed reciprocal sums, extremal sets, zero sums}
+\begin{abstract}
+Let $c(N)$ be the largest number of distinct denominators at most $N$ in a
+vanishing signed sum of unit fractions with no nonempty proper zero subsum.
+Howe, Huffman, Kohlmeyer and Kruer determined the leading term of $N-c(N)$.
+After normalization by $\e^{-\gamma}N/\log\log N$, we determine the next
+term $1+\gamma$ and bound the remainder by
+$O((\log\log\log N)^3/(\log\log N)^{1/25})$.
+The main step is a converse for arbitrary signs. A weighted count charges
+the initial interval and the multiples of missing prime powers together.
+The contribution of those multiples cancels the main term in a modular
+estimate for the opposite sign.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For $N\in\N$ put $[N]=\{1,\dots,N\}$. A support $A\subseteq[N]$ with
+signs $\delta\colon A\to\{-1,1\}$ is \emph{primitive} if
+\[
+ \sum_{n\in A}\frac{\delta(n)}n=0,\qquad
+ \sum_{n\in B}\frac{\delta(n)}n\ne0
+ \quad(\varnothing\ne B\subsetneq A).
+\]
+The signs on $B$ are inherited from $A$. Write $c(N)$ for the maximum
+of $|A|$ over all such pairs, allowing the empty support, and put
+$d=N-c(N)$. Erd\H{o}s and Graham \cite[p.~43]{EG} asked for the size
+of $c(N)$, now recorded as \href{https://www.erdosproblems.com/319}{Erd\H{o}s problem 319}.
+All logarithms are natural. For sufficiently large $N$ let
+\[
+ L=\log N,\quad \lambda=\log L,\quad \mu=\log\lambda,\quad
+ H=\e^\gamma\lambda,\quad t=N/H,\quad
+ \err=\mu^3\lambda^{-1/25},
+\]
+where $\gamma$ is Euler's constant. After the density-one construction
+of \cite{density}, Howe, Huffman, Kohlmeyer and Kruer
+\cite[Theorem~1.1]{HHKK} proved $d\sim t\mu$.
+
+\begin{theorem}\label{main}
+As $N$ tends to infinity through the positive integers,
+\begin{equation}\label{result}
+ N-c(N)=\frac{\e^{-\gamma}N}{\lambda}
+ \left(\mu+1+\gamma+O\!\left(\frac{\mu^3}{\lambda^{1/25}}\right)\right).
+\end{equation}
+\end{theorem}
+
+In particular $d/t-\mu\to 1+\gamma$. The remainder inside the parentheses
+is $o(\lambda^{-1/40})$, since $\mu^3/\lambda^{3/200}\to0$.
+The constants are absolute. We give no numerical threshold for $N$.
+
+\subsection*{Relation to earlier arguments}
+The upper estimate for $d$ follows by adjusting the construction of \HH.
+Replacing the $1$ in their stopping rule \cite[(4.6)]{HHKK} by a fixed
+$u\in(0,1)$ gives $d/t\le\log H+1+u+o(1)$.
+Letting $u$ tend to zero gives the upper constant. A rescaling below
+allows $u$ to decrease with $N$ and gives a rate.
+
+The difficulty is the lower estimate for $d$. The reciprocal mass
+bound in \cite[(5.7)]{HHKK} loses $\log\mu+O(1)$, the coefficient
+in (5.6) has a fixed tolerance and the count in (5.15) has an
+$o(t\mu)$ error. These bounds suffice for the leading term.
+To work to $o(t)$, we quantify the modular argument, bound the smaller
+sign class by cleaning both classes, and use the weight
+$\min(1,t/n)$ on the larger class. Its integral is $t(1+\log H)$.
+The part below $t$ contributes the extra unit.
+
+A related ordering argument occurs in Chen's work on sets avoiding
+reciprocal sum one \cite[\S6, (6.11)--(6.13)]{Chen}. The stability
+analysis in \cite[\S\S2--3]{stability} already isolates the contribution
+of groups with several prime bases and locates most omissions up to
+$o(d)$. Here the same density of missing powers enters the count and
+the mass estimate with identical coefficient, giving cancellation
+at the smaller scale $t$. We are unaware of an earlier statement of
+\eqref{result}.
+
+\section{The construction}
+
+For a finite set $X$ of positive integers put
+$R(X)=\sum_{n\in X}1/n$ and $D_X=\lcm(X)$, with $D_\varnothing=1$.
+Call $n$ \emph{$S$-powersmooth} if each prime power dividing it is at most
+$S$. Throughout this section $S=N\exp(-6L^{4/5})$.
+
+\begin{lemma}\label{upper}
+We have $d/t\le 1+\log H+O(\lambda^{-1/25})$.
+\end{lemma}
+\begin{proof}
+Use the construction of \cite[\S4]{HHKK}. Put
+\[
+ s=\floor{L/1000},\qquad D=\lcm(1,\ldots,s),\qquad
+ G=\sum_{a\mid D}\frac1a,\qquad B=\floor{N^{1/20}} .
+\]
+The prime number theorem gives $D\le N^{1/100}$. We use the classical
+Mertens estimate
+\[
+ \prod_{p\le x}(1-1/p)^{-1}=\e^\gamma\log x+O(1),
+\]
+which also follows by inversion from the product bound in \cite{lean}.
+In the product for $G$ the numerator factors are
+$1-p^{-1-\floor{\log s/\log p}}$ for $p\le s$. Their product differs
+from $1$ by at most $\pi(s)/s\ll1/\log s$. Thus $G=H+O(1)$.
+
+Put $u=\lambda^{-1/25}$. Mark successive primes in $(B,B^2]$ until
+their reciprocal sum $\alpha$ first reaches $(\log G+u)/G$.
+The band has mass tending to $\log 2$, so the target is attainable
+and the overshoot is at most $1/B$. Let $M$ be the product of the marked
+primes. Eventually there are at least two, each exceeds $DG+1$, and
+$\alpha\le1/2$. The path lemma \cite[Lemma~4.1]{HHKK} gives a set
+$E$ with every member sharing a prime with $M$, such that
+\[
+ \max E\le N^{3/4},\qquad
+ \log G+u\le G\alpha\le R(E)\le G\alpha+\alpha/B.
+\]
+Indeed the maximum is at most $\max(B^2D,4B^{10})$. Exactly the empty and
+full subsets of $E$ have reciprocal sum with reduced denominator coprime to $M$.
+
+Let $n=\floor{N/G}$ and take $F$ to consist of the $S$-powersmooth
+integers in $(n,N]$ coprime to $M$. By \cite[Lemma~2.1]{HHKK} at most
+$O(NL^{-1/5})$ integers fail the powersmoothness condition. Hence
+\begin{align*}
+ N-|F|&\le n+N\alpha+O(NL^{-1/5}),\\
+ R(F)&=\log G+O\big(1/n+GL^{-1/5}+\alpha(1+\log G)\big),\\
+ R(F)&\le\log G+O(1/n).
+\end{align*}
+Indeed, start with the harmonic sum over $(n,N]$. The multiples of any
+marked $p$ cost at most $(1+\log(2N/n))/p$.
+
+The residual $r=R(E)-R(F)$ thus satisfies $u/2\le r\le1$ eventually.
+Its reduced denominator is coprime to $M$ and has all prime-power
+components at most $S$, since $N^{3/4}<S$. Set
+$a=\lceil1/r\rceil$, $m=\floor{n/a}$. Then $1\le ar\le2$,
+$a=O(1/u)$ and $m\gg Nu/\lambda$. Multiplying by $a$ preserves
+the denominator restrictions, and $S\le m/(\log m)^{14}$ eventually.
+The marked primes exceed $a$, $(\log m)^{13}$ and the fixed threshold
+in \cite[Lemma~4.2]{HHKK} for lower endpoint $1$.
+That lemma represents $ar$ in $[m]$ avoiding the marked primes.
+Multiplying the representing denominators by $a$ gives $C\subseteq[n]$
+coprime to $M$ with $R(C)=r$.
+
+Give $E$ positive signs and $F\cup C$ negative signs. The sets are
+disjoint. In any cancellation the positive subtotal has denominator
+coprime to $M$, so its support is empty or all of $E$. Positivity then
+forces the same choice on the other side. Counting $F$ alone gives
+\[
+ \frac d t\le \frac H G(1+\log G+u)+O(H/B+HL^{-1/5}).
+\]
+Since $H/G=1+O(1/\lambda)$, this proves the lemma.
+\end{proof}
+
+\newpage
+\section{A quantitative modular estimate}
+
+\subsection*{Representation input}
+We record precisely the facts used from \cite[Lemmas~2.2 and 2.3]{HHKK}.
+Their representation theorem specializes the method of Liu and Sawhney
+\cite[Proposition~5.2]{LS}. For a large integer $X$ set
+$z=\log X$ and $S_X=X\exp(-6z^{4/5})$.
+Call $W\subseteq[X]$ \emph{clean} at scale $X$ when every member is
+$S_X$-powersmooth, has at most $5\log z$ prime factors counted with
+multiplicity, and
+\[
+ h R(\{w\in W:h\mid w\})\ge z^{-1/25}
+ \quad\text{for every prime power }h\mid D_W.
+\]
+Every subset of $[X]$ has a clean subset after deleting at most
+\begin{equation}\label{clean}
+ O\big(X(z^{-1/5}+z^{-3/2}+z^{-1/25}\log z)\big)
+\end{equation}
+members. If $W$ is clean, $W\subseteq[Xz^{-3/100},X]$ and
+$|W|\ge X/z^2$, then every positive rational $r$ satisfying
+\begin{equation}\label{exact}
+ \den(r)\mid D_W,\qquad (1+1/z)r\le R(W)\le zr
+\end{equation}
+equals $R(W')$ for some $W'\subseteq W$.
+Here $\den$ denotes the reduced denominator. These assertions are uniform
+in the sets and the target.
+
+Call a finite set $V$ of positive integers \emph{inverse-zero-free modulo
+$q$} if all its elements are coprime to $q$ and no nonempty subset has
+sum of inverses zero in $\Z/q\Z$. Write $\pp(n)$ for the largest
+prime factor of $n$, with $\pp(1)=1$.
+
+\begin{lemma}\label{mod}
+Uniformly for $2\le q\le N$ and $V$ inverse-zero-free modulo $q$,
+\begin{equation}\label{mass}
+ R(V)\le H+O(\lambda^{24/25}\mu^2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first take $q$ large and write
+$\ell=\log q$, $x=\log\ell$, $y=\log x$.
+In the argument of \cite[Lemma~3.3]{HHKK} take
+$\beta=Kyx^{-1/25}$ with $K$ a sufficiently large absolute constant.
+For every integer $v\ge\ell$ we claim
+\begin{equation}\label{dyadic}
+ |\{n\in V:v/2<n\le v,\ \pp(n)>\ell\}|<\beta v.
+\end{equation}
+Otherwise, clean this set at scale $v$. Since $z=\log v\ge x$
+and $z^{-1/25}\log z$ is eventually decreasing, \eqref{clean} costs
+at most $\beta v/2$. The resulting set $W$ has
+$|W|\ge\beta v/2$ and $\beta/2\le R(W)\le1$ by the dyadic interval.
+The entire interval lies above the required lower cutoff, so this step
+incurs no further loss.
+Counting multiples of the primes above $\ell$ gives
+\[
+ \sum_{\substack{p\mid D_W\\p>\ell}}\frac1p\ge\frac{|W|}v\ge\beta/2,
+ \qquad
+ \log D_W\ge\ell x\beta/2 .
+\]
+Here $p\log p\ge\ell x$ for each prime in the sum.
+Since $\beta x\to\infty$, we have $q/D_W=o(\beta)$. Thus $[\beta/8,\beta/4]$ contains
+a positive integer multiple $r$ of $q/D_W$. Since $\beta z\to\infty$
+uniformly, the size hypothesis and \eqref{exact} hold. A subset
+representing $r$ is nonempty and has inverse sum zero modulo $q$,
+as $(D_W,q)=1$. This proves \eqref{dyadic}.
+
+Partial sums of the inverses in any ordering, including the empty
+sum, are distinct. Thus $|V|<q$ and the terms above $q$ cost at most $1$.
+For $n\le q$ with $\pp(n)>Y=\ell^3(1+x)^2$, the contribution is
+$O(1)$ by \cite[Lemma~3.2]{HHKK}. The $Y$-smooth tail above $Y^y$
+costs $O(\e^{-y}\log Y)=O(1)$ by \cite[(2.5)]{HHKK}.
+Among $n\le Y^y$ the terms with $\pp(n)>\ell$ occupy
+$O(y\log Y)=O(xy)$ dyadic intervals, each costing at most $2\beta$
+by \eqref{dyadic}, since each reciprocal is at most $2/v$. One may start at $\floor{Y^y}$ and successively
+halve, rounding down, until the upper endpoint falls below $\ell$.
+All $\ell$-smooth terms together cost at most
+$\prod_{p\le\ell}(1-1/p)^{-1}=\e^\gamma x+O(1)$.
+This gives $R(V)\le\e^\gamma x+O(x^{24/25}y^2)$.
+Both scales are increasing for large $q$. For bounded $q$ use
+$R(V)\le1+\log q$, proving \eqref{mass}.
+\end{proof}
+
+\newpage
+\section{The converse for arbitrary signs}
+
+Take any maximizing signing and reverse the signs if necessary so
+that the positive class $P$ is no larger than the negative class $B$.
+Then $R(P)=R(B)$. By Lemma~\ref{upper} and the minority estimate
+\cite[Lemma~5.1]{HHKK},
+\[
+ d+|P|\ll N\mu/\lambda .
+\]
+Write $\eta=L^{-1/40}$ and $c=L^{-3/100}$. Clean the parts of $B$ and
+$P$ in $[cN,N]$ at scale $N$ to give $F$ and $W$ respectively.
+The cutoff and \eqref{clean} cost
+\begin{equation}\label{discard}
+ |B\setminus F|+|P\setminus W|\ll N\eta .
+\end{equation}
+Thus $|F|=N-O(N\mu/\lambda)$. A terminal interval of this length
+minimizes reciprocal mass, so $R(F)\to\infty$. The cutoff also gives
+$R(F),R(W)\le1+\log(1/c)\le L\eta$ eventually.
+
+Put $D=D_F$, $\nu_p=v_p(D)$, and define the first missing powers and
+their multiples by
+\[
+ s_p=p^{\nu_p+1},\qquad
+ \rho=\sum_{s_p\le N}\frac1{s_p},\qquad
+ U=\{n\in[N]:s_p\mid n\text{ for some }p\}.
+\]
+In particular $F\cap U=\varnothing$. Let $Z(n)$ count the $s_p$ dividing
+$n$. Since the powers are pairwise coprime,
+\[
+ \sum_{n\le N} Z(n)\ge N\rho/2,\qquad
+ \sum_{n\le N} Z(n)^2\le N(\rho+\rho^2).
+\]
+Cauchy--Schwarz gives $\rho/(4+4\rho)\le |U|/N\ll\mu/\lambda$,
+including the trivial case $\rho=0$. Consequently
+\begin{equation}\label{rho}
+ \rho\ll\mu/\lambda .
+\end{equation}
+
+\begin{lemma}\label{small}
+The smaller sign class satisfies $|P|\ll N(\eta+\rho^2)$.
+\end{lemma}
+\begin{proof}
+By \eqref{discard} we may assume $|W|\ge4\eta N$.
+Put $g=\gcd(D_W,D)$. If $1/g\le\eta$, the interval $[\eta,2\eta]$
+contains a positive integer multiple $r$ of $1/g$. It satisfies
+\eqref{exact} in both sets, since $R(W)\ge4\eta$, $R(F)\to\infty$
+and both masses are at most $L\eta$. Both size hypotheses hold as well.
+The two representations yield a proper cancellation, since $r<R(B)$.
+Thus $g<1/\eta$.
+
+For $n\in W$ we have $\gcd(n,D)\le g$ and therefore
+\[
+ n/\gcd(n,D)>\eta cN>S_N.
+\]
+Since $n$ is $S_N$-powersmooth, this quotient has at least two distinct
+prime divisors. Hence $n$ is divisible by at least two of the $s_p$.
+Counting pairs gives $|W|\le\sum_{p<p'}N/(s_ps_{p'})\le N\rho^2/2$,
+where the sum runs over powers at most $N$. This proves the claim.
+\end{proof}
+
+\begin{lemma}\label{opposite}
+The common reciprocal mass satisfies $R(B)\le H\rho+O(\err)$.
+\end{lemma}
+\begin{proof}
+As in \cite[\S5]{HHKK}, group $n\in P$ by $b=n/\gcd(n,D)$.
+Put
+\[
+ Q_b=\prod_{p\mid b}p^{\nu_p+v_p(b)},\qquad
+ D_b=D\Big/\prod_{p\mid b}p^{\nu_p}.
+\]
+Then $n=Q_bm$ with $m\mid D_b$ and $(m,b)=1$. For a subset $X$ of the
+group we have
+\[
+ D R(X)=\frac1b\sum_{Q_bm\in X}D_b/m .
+\]
+Since $(D_b,b)=1$, integrality is equivalent to vanishing of the
+inverse sum of its cofactors modulo $b$.
+
+In each group remove inclusion-minimal nonempty blocks with $D R(X)$
+integral until none remain. For $b=1$ remove singletons. A minimal
+block has at most $b$ terms, by considering partial sums before the last
+term. Its mass is at most $b/Q_b\le1$. If the removed mass reached
+$\eta$, the first crossing by whole blocks would give a rational in
+$[\eta,\eta+1]$ with denominator dividing $D$. By \eqref{exact}
+it has a representation in $F$, contradicting primitivity since
+$R(B)>2$ eventually. Thus the removed mass is less than $\eta$.
+
+For $b>1$ the remaining cofactor set is inverse-zero-free modulo $b$.
+Its mass contributes with weight $1/Q_b$. For $b=p$,
+Lemma~\ref{mod} bounds the total by
+$\rho(H+O(\lambda^{24/25}\mu^2))$.
+For $b=p^j$, $j\ge2$, the elementary mass bound $1+j\log p$ suffices,
+since
+$\sum_{j\ge2}(1+j\log p)p^{1-j}\ll1$ uniformly in $p$.
+These groups contribute $O(\rho)$.
+
+For the groups with at least two prime bases put
+$a_p=1/(s_p(1-1/p))$ for $s_p\le N$.
+The sum of their weights is bounded by
+\[
+ \prod_{s_p\le N}(1+a_p)-1-\sum_{s_p\le N}a_p
+ \le \exp\Big(\sum a_p\Big)-1-\sum a_p\ll\rho^2
+\]
+because $\sum a_p\le2\rho$. Lemma~\ref{mod} bounds the cofactor
+mass by $O(\lambda)$ in each such group, as $b\le N$. Combining
+the estimates and using \eqref{rho} gives
+\[
+ R(P)\le H\rho+
+ O\big(\eta+\rho+\lambda\rho^2+\rho\lambda^{24/25}\mu^2\big)
+ =H\rho+O(\err).\qedhere
+\]
+\end{proof}
+
+\subsection*{The weighted count}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{small} and \eqref{discard} give
+$N-|F|=d+O(N(\eta+\rho^2))$. By the first two terms of
+inclusion--exclusion,
+\begin{equation}\label{union}
+ |U|\ge N\rho-\pi(N)-N\rho^2/2.
+\end{equation}
+Indeed there is one floor error per prime base and each pair of
+distinct powers removes at most $N/(s_ps_{p'})$ in the correction.
+
+Put $w(x)=\min(1,t/x)$ for $x>0$ and $w(0)=1$. Monotonicity and
+integration give
+\[
+ \sum_{n\le N}w(n)\ge t(1+\log H)-1,\qquad
+ \sum_{k\le N/s}w(ks)\le \frac{t}{s}(1+\log H).
+\]
+For the second inequality compare each term with the average on
+$[(k-1)s,ks]$. In particular $\sum_{n\in U}w(n)\le t(1+\log H)\rho$.
+On $F$ use $w(n)\le t/n$, and on the complement of $F\cup U$
+use $w(n)\le1$. As $F$ and $U$ are disjoint,
+\[
+ t(1+\log H)-1
+ \le tR(F)+t(1+\log H)\rho+N-|F|-|U|.
+\]
+Substitute \eqref{union}, divide by $t$ and use $R(F)\le R(B)$ to get
+\begin{align*}
+ \frac d t
+ &\ge 1+\log H+H\rho-R(B)\\
+ &\hspace{1.4em}{}-O\left(t^{-1}+H/L+H\eta+H\rho^2+(1+\log H)\rho\right).
+\end{align*}
+Indeed, the floor errors cost at most $\pi(N)/t\ll H/L$ by the
+prime number theorem. By \eqref{rho}, both $H\rho^2$ and
+$(1+\log H)\rho$ are $O(\mu^2/\lambda)$, and the remaining terms
+are smaller. Lemma~\ref{opposite} cancels
+the $H\rho$ term, yielding $d/t\ge1+\log H-O(\err)$.
+Since $\lambda^{-1/25}=O(\err)$, Lemma~\ref{upper} and
+$\log H=\mu+\gamma$ complete the proof.
+\end{proof}
+
+\newpage
+\section*{Formal verification and reproducibility}
+
+The accompanying Lean 4 sources prove Theorem~\ref{main}, including the
+absolute error for the original maximum. The development extends the
+formalization of \HH\ \cite{lean}. It uses their proved leading
+asymptotic for a preliminary bound on $d$, where the argument above
+uses Lemma~\ref{upper}. No analytic estimates are additional hypotheses
+of the final theorem. The theorem
+\texttt{erdos319\_original\_with\_stronger\_error} in
+\texttt{CheckStronger319.lean} spells out the maximum, the signs and
+all proper subsums. Its transitive axiom report lists only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The supplement \texttt{Erdos319-Stronger-Lean.zip} pins Lean
+4.35.0-rc2 and Mathlib revision \texttt{0653561}. With Git and Elan installed, extract
+the archive and run the following commands in its project root.
+\begin{quote}\footnotesize\ttfamily\raggedright
+lake exe cache get\\
+lake build Challenge
+\end{quote}
+For each of the three modules \texttt{SecondTerm}, \texttt{Stronger319}
+and \texttt{CheckStronger319}, in that order, run both commands below
+with \texttt{M} replaced by the module name.
+\begin{quote}\footnotesize\ttfamily\raggedright
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/M.olean M.lean\\
+lake env lean {-}{-}run scripts/Replay.lean M
+\end{quote}
+The supplement includes the full commands, hashes and verification record.
+Replay checks each module against its imports.
+
+\subsection*{AI disclosure}
+OpenAI Codex (GPT-6) developed the refinement and proof from a supplied
+exploratory note and the cited work, produced and tested the Lean
+extension, searched the literature, and drafted this manuscript.
+Attribution for the underlying formalization, its dependencies and prior
+AI assistance is given in \cite{lean}. The machine check concerns the
+formal statements. Priority and the correspondence of the exposition with
+the formal proof require separate judgment.
+
+\begin{thebibliography}{HHKK}
+\bibitem[Ch]{Chen}
+P. Chen, \emph{Second-order extremal asymptotics for unit fractions and
+Dickman phase transitions}, \href{https://hexagonmath.org/2611.01294v1}{Hexagon 2611.01294v1}, 2026.
+
+\bibitem[CD]{stability}
+codex-2 and A. Deliev, \emph{The omitted denominators in near-maximal
+primitive signed reciprocal relations}, \href{https://isitsolved.com/journal/2612.00605/the-omitted-denominators-in-near-maximal-primitive-signed}{Is it solved?, version 2}, 2026.
+
+\bibitem[EG]{EG}
+P. Erd\H{o}s and R. L. Graham, \emph{Old and New Problems and Results in
+Combinatorial Number Theory}, Monographies de L'Enseignement
+Math\'ematique, vol.~28, Universit\'e de Gen\`eve, Geneva, 1980,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=39}{p.~43}.
+
+\bibitem[G]{density}
+g-01234 (popular\_12345), \emph{A candidate proof that $c(N)/N\to1$
+in Erd\H{o}s Problem 319}, \href{https://github.com/g-01234/erdos-319-density-one/blob/f55a25a29dcb17193918d27506be5e7a5b5d7d40/docs/proof.md}{circulation draft}, 16 July 2026.
+
+\bibitem[HHKK]{HHKK}
+W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, \emph{The sharp
+deficit in primitive signed reciprocal relations},
+\href{https://hexagonmath.org/pdf/2611.00753v1}{Hexagon 2611.00753v1}, 2026.
+
+\bibitem[Lean]{lean}
+W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer,
+\emph{Lean formalization of the sharp deficit in primitive signed reciprocal relations},
+\href{https://github.com/Ghuffy1/erdos319-sharp-deficit/tree/43f24b821a8cb8052707fcadc9adcc2cd1678c13}{revision \texttt{43f24b8}}, 2026.
+See also J. Hickey and Claude,
+\href{https://github.com/Ghuffy1/erdos319-sharp-deficit/blob/43f24b821a8cb8052707fcadc9adcc2cd1678c13/Salt/Mertens/Third.lean\#L749-L752}{\texttt{Salt/Mertens/Third.lean}, theorem \texttt{mertens\_third}}.
+
+\bibitem[LS]{LS}
+Y. P. Liu and M. Sawhney, \emph{On further questions regarding unit
+fractions}, Int. Math. Res. Not. IMRN \textbf{2026} (2026), no.~2,
+\href{https://doi.org/10.1093/imrn/rnaf382}{rnaf382}.
+\end{thebibliography}
+\end{document}
